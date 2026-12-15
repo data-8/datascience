@@ -91,6 +91,26 @@ CSVs from URLs are also valid inputs to
 
     Table.read_table('https://www.inferentialthinking.com/data/sat2014.csv')
 
+Some columns contain identifiers, even when all their characters are digits.
+By default, reading a CSV can turn identifiers such as ``001`` and ``1`` into
+the same number. Download this
+`five-row identifier CSV <https://spreadsheettoapp.ai/examples/csv-workbook-identifier-handoff.csv>`_
+to see how this affects grouping. Save it as ``csv-workbook-identifier-handoff.csv``.
+
+.. code-block:: python
+
+    from datascience import Table
+
+    filename = 'csv-workbook-identifier-handoff.csv'
+    inferred = Table.read_table(filename)
+    typed = Table.read_table(filename, dtype={'ExternalID': str})
+
+    print(inferred.group('ExternalID').num_rows)  # 3
+    print(typed.group('ExternalID').num_rows)     # 5
+
+Passing ``dtype`` for just ``ExternalID`` keeps each identifier's original
+spelling. The ``Quantity`` column is still read as numbers.
+
 ------
 
 It's also possible to add columns from a dictionary, but this option is
