@@ -438,6 +438,23 @@ def test_sort_syntax(table):
     """)
 
 
+def test_index_by_groups_missing_tuple_keys_in_row_order():
+    keys = np.empty(4, dtype=object)
+    keys[:] = [('b', None), ('a', 2), ('b', float('nan')), ('b', 3)]
+    table = Table().with_columns('key', keys, 'payload', [1, 2, 3, 4])
+
+    grouped = table.index_by('key')
+
+    first, second, third = grouped
+    assert first[0] == 'b'
+    assert np.isnan(first[1])
+    assert second == ('a', 2)
+    assert third == ('b', 3)
+    assert [[row.payload for row in rows] for rows in grouped.values()] == [
+        [1, 3], [2], [4]
+    ]
+
+
 def test_group(table, table5):
     t = table
     test = t.group('points')
