@@ -156,7 +156,7 @@ class Table(collections.abc.MutableMapping):
             path = filepath_or_buffer
 
         try:
-            if 'sep' not in vargs and path.endswith('.csv'):
+            if 'sep' not in vargs and 'delimiter' not in vargs and path.endswith('.csv'):
                 vargs['sep'] = ','
         except AttributeError:
             pass

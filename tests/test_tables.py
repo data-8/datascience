@@ -1966,6 +1966,16 @@ def test_url_parse():
         url = 'https://data8.berkeley.edu/something/something/dark/side'
         Table.read_table(url)
 
+def test_read_table_csv_delimiter(tmp_path):
+    """Read a semicolon-separated CSV with decimal commas."""
+    path = tmp_path / 'dados.csv'
+    path.write_text('item;valor\ncafé;2,50\n', encoding='utf-8')
+    table = Table.read_table(str(path), delimiter=';', decimal=',')
+    assert table.labels == ('item', 'valor')
+    assert table.column('item').item(0) == 'café'
+    assert table.column('valor').item(0) == 2.5
+
+
 def test_read_table():
     """Test that Tables reads a csv file."""
     assert isinstance(Table().read_table("tests/us-unemployment.csv"), Table)

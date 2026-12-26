@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+### Unreleased
+* Fixed `Table.read_table()` to respect an explicit `delimiter` when reading a `.csv` file.
+
 ### v0.18.1
 * Added optional `seed` parameter to `sample_proportions()` for reproducible results
 * Added optional `seed` parameter to `proportions_from_distribution()` for reproducible results
